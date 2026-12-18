@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learna Pal — AI Study Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-blue bg-white-mode font-basic">
+  <div id="onboarding" class="onboarding-container">
+    <!-- Step 1: Country -->
+    <div id="step-country" class="onboarding-step active">
+      <div class="brand-header">
+        <div class="logo-badge">🎓</div>
+        <div>
+          <h1>Learna Pal</h1>
+          <p class="subtitle">Powered by Claude · Step 1 — Region / Country</p>
+        </div>
+      </div>
+      <div class="card">
+        <input type="text" id="country-search" placeholder="Search 195 countries..." class="input-field" />
+        <div id="country-list" class="select-list"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: Study Level -->
+    <div id="step-level" class="onboarding-step">
+      <div class="step-header">
+        <h2 id="selected-country-title">International / Global</h2>
+        <p class="subtitle">Step 2 — Study Level</p>
+      </div>
+      <div class="pill-grid" id="level-grid">
+        <button class="pill-btn" data-level="Preschool">Preschool</button>
+        <button class="pill-btn" data-level="Primary School">Primary School</button>
+        <button class="pill-btn" data-level="Middle School">Middle School</button>
+        <button class="pill-btn" data-level="High School">High School</button>
+        <button class="pill-btn" data-level="Post-Secondary / Vocational">Post-Secondary / Vocational</button>
+        <button class="pill-btn" data-level="Undergraduate">Undergraduate</button>
+        <button class="pill-btn" data-level="Postgraduate">Postgraduate</button>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goStep('step-country')">Back</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Curriculum & Subjects -->
+    <div id="step-subjects" class="onboarding-step">
+      <div class="step-header">
+        <h2 id="selected-level-title">Primary School</h2>
+        <p class="subtitle">Step 3 — Curriculum & Subjects</p>
+      </div>
+      <div class="card">
+        <label class="field-label">Curriculum / Board</label>
+        <select id="curriculum-select" class="input-field">
+          <option value="National / Standard">National / Standard Curriculum</option>
+          <option value="Tawjihi / Thanawiya / Baccalaureate">Tawjihi / Thanawiya / Baccalaureate</option>
+          <option value="IB (International Baccalaureate)">IB (International Baccalaureate)</option>
+          <option value="Cambridge / IGCSE / A-Levels">Cambridge / IGCSE / A-Levels</option>
+          <option value="AP / US Common Core">AP / US Common Core</option>
+          <option value="CBSE / ICSE">CBSE / ICSE</option>
+        </select>
+
+        <label class="field-label" style="margin-top: 16px;">Subjects to focus on</label>
+        <div class="pill-grid" id="subject-pills">
+          <button type="button" class="pill-btn active" data-subj="Mathematics">Mathematics</button>
+          <button type="button" class="pill-btn" data-subj="English Language & Literature">English Language & Literature</button>
+          <button type="button" class="pill-btn" data-subj="General Science">General Science</button>
+          <button type="button" class="pill-btn" data-subj="Social Studies">Social Studies</button>
+          <button type="button" class="pill-btn" data-subj="Second / Foreign Language">Second / Foreign Language</button>
+          <button type="button" class="pill-btn" data-subj="Computer Science & Digital Literacy">Computer Science & Digital Literacy</button>
+          <button type="button" class="pill-btn" data-subj="Art & Design">Art & Design</button>
+          <button type="button" class="pill-btn" data-subj="Music">Music</button>
+          <button type="button" class="pill-btn" data-subj="Physical Education & Health">Physical Education & Health</button>
+          <button type="button" class="pill-btn" data-subj="Moral / Religious Studies">Moral / Religious Studies</button>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-primary" onclick="goStep('step-profile')">Continue</button>
+        <button class="btn-secondary" onclick="goStep('step-level')">Back</button>
+      </div>
+    </div>
+
+    <!-- Step 4: A little about you -->
+    <div id="step-profile" class="onboarding-step">
+      <div class="brand-header">
+        <div class="logo-badge">🎓</div>
+        <div>
+          <h2>A little about you</h2>
+          <p class="subtitle">So your buddy can talk to you and keep you safe.</p>
+        </div>
+      </div>
+      <div class="card">
+        <label class="field-label">Your first name</label>
+        <input type="text" id="user-name" placeholder="e.g., Sam" class="input-field" />
+
+        <label class="field-label" style="margin-top: 12px;">Your age</label>
+        <input type="number" id="user-age" min="4" max="99" placeholder="e.g., 12" class="input-field" />
+
+        <label class="field-label" style="margin-top: 12px;">Parent or guardian email (needed for under 16)</label>
+        <input type="email" id="guardian-email" placeholder="parent@example.com" class="input-field" />
+        <p class="helper-text">I agree these emails are used only for emergencies and exam-date reminders. Never for offers or marketing. They stay on this device.</p>
+        <p id="profile-error" class="error-text" style="display:none;">Please check your name, age, and valid email address.</p>
+      </div>
+      <div class="step-actions">
+        <button class="btn-primary" onclick="validateProfile()">Continue</button>
+        <button class="btn-secondary" onclick="goStep('step-subjects')">Back</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Main Goal -->
+    <div id="step-goal" class="onboarding-step">
+      <div class="step-header">
+        <h2>What's your main goal today?</h2>
+      </div>
+      <div class="pill-grid" id="goal-grid">
+        <button class="pill-btn" data-goal="Learn a New Concept">💡 Learn a New Concept</button>
+        <button class="pill-btn" data-goal="Homework Help">📝 Homework Help</button>
+        <button class="pill-btn" data-goal="Exam & Test Prep">🎯 Exam & Test Prep</button>
+        <button class="pill-btn" data-goal="Practice Quizzes">⚡ Practice Quizzes</button>
+        <button class="pill-btn" data-goal="Quick Revision">🔄 Quick Revision</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-logo">🎓</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="home">
+          <span>🏠</span>
+          <small>Home</small>
+        </button>
+        <button class="nav-item" data-view="study">
+          <span>📚</span>
+          <small>Study</small>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <span>📅</span>
+          <small>Calendar</small>
+        </button>
+        <button class="nav-item" data-view="streak">
+          <span>🔥</span>
+          <small>Streak</small>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span>⚙️</span>
+          <small>Settings</small>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view-section active">
+        <p class="date-label" id="today-date"></p>
+        <h1 id="greeting-header">Good afternoon, Student</h1>
+
+        <div class="card ask-bar-card">
+          <input type="text" id="home-ask-input" placeholder="Ask anything about your studies..." class="bare-input" />
+          <button class="btn-primary btn-sm" onclick="quickAskFromHome()">Ask Claude</button>
+        </div>
+
+        <div class="card continue-card">
+          <div>
+            <span class="badge-label">CONTINUE LEARNING</span>
+            <h3 id="continue-subject">Mathematics</h3>
+            <p class="muted" id="continue-meta">0 / 1 topics</p>
+          </div>
+          <button class="btn-primary" onclick="openStudyTab('tutor')">Continue</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="card stat-card">
+            <h2 id="stat-streak">1</h2>
+            <p class="muted">day streak</p>
+          </div>
+          <div class="card stat-card">
+            <h2 id="stat-topics">0</h2>
+            <p class="muted">learned</p>
+          </div>
+          <div class="card stat-card">
+            <h2 id="stat-accuracy">0%</h2>
+            <p class="muted">quiz accuracy</p>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <h3>Your subjects</h3>
+          <a href="#" onclick="openStudyTab('subjects'); return false;">See all</a>
+        </div>
+        <div id="home-subjects-grid" class="subjects-grid"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <h4>Weekly progress</h4>
+            <p class="big-num">+0 <span class="muted">XP</span></p>
+          </div>
+          <div class="card">
+            <h4>Today's tasks</h4>
+            <p class="muted" id="home-tasks-summary">No tasks yet. Add one in Calendar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY VIEW -->
+      <section id="view-study" class="view-section">
+        <div class="sub-tabs" id="study-subtabs">
+          <button class="sub-tab active" data-tab="subjects">Subjects</button>
+          <button class="sub-tab" data-tab="advisor">Advisor</button>
+          <button class="sub-tab" data-tab="teacher">Teacher</button>
+          <button class="sub-tab" data-tab="tutor">Tutor</button>
+          <button class="sub-tab" data-tab="cards">Cards</button>
+          <button class="sub-tab" data-tab="mindmap">Mind Map</button>
+          <button class="sub-tab" data-tab="quiz">Quiz</button>
+          <button class="sub-tab" data-tab="friends">Friends</button>
+          <button class="sub-tab" data-tab="room">Room</button>
+        </div>
+
+        <!-- Subjects Tab -->
+        <div id="tab-subjects" class="study-tab-panel active">
+          <div class="section-row">
+            <h2>My subjects</h2>
+            <button class="btn-secondary btn-sm" onclick="addSubjectPrompt()">+ Add subject</button>
+          </div>
+          <div id="study-subjects-list" class="subjects-grid"></div>
+          <div class="card" style="margin-top:16px;">
+            <h4>Every subject has</h4>
+            <p class="muted">✨ Claude Tutor · 🗂️ Smart Flashcards · 📝 Practice Questions · 🗺️ Mind Map</p>
+          </div>
+        </div>
+
+        <!-- Advisor Tab -->
+        <div id="tab-advisor" class="study-tab-panel">
+          <h2>🧭 Study Advisor</h2>
+          <p class="muted">Get a tailored study strategy powered by Claude.</p>
+          <div class="card">
+            <div class="input-row">
+              <input type="text" id="advisor-input" placeholder="Anything specific? e.g. I struggle with algebra" class="input-field" />
+              <button class="btn-primary" onclick="runAdvisor()">Advise me</button>
+            </div>
+            <div id="advisor-output" class="ai-output"></div>
+          </div>
+        </div>
+
+        <!-- Teacher Reindeer Tab -->
+        <div id="tab-teacher" class="study-tab-panel">
+          <div class="card center-card">
+            <div class="mascot-big">🦌</div>
+            <h2>Teacher Reindeer</h2>
+            <p class="muted">What should I teach you today? Any topic, any subject.</p>
+            <div class="input-row" style="margin-top:14px;">
+              <input type="text" id="teacher-topic-input" placeholder="e.g. Fractions, Photosynthesis, World War II..." class="input-field" />
+              <button class="btn-primary" onclick="runTeacher()">Teach me</button>
+            </div>
+            <div id="teacher-output" class="ai-output left-align"></div>
+          </div>
+        </div>
+
+        <!-- Claude Tutor Tab -->
+        <div id="tab-tutor" class="study-tab-panel">
+          <h2>✨ Claude Tutor</h2>
+          <p class="muted" id="tutor-context-line">Powered by Claude · Adaptive to your syllabus</p>
+          <div class="pill-grid" style="margin-bottom:12px;">
+            <button class="pill-btn active" onclick="setTutorMode('Learn a New Concept', this)">Learn a New Concept</button>
+            <button class="pill-btn" onclick="setTutorMode('Homework Help', this)">Homework Help</button>
+            <button class="pill-btn" onclick="setTutorMode('Exam & Test Prep', this)">Exam & Test Prep</button>
+            <button class="pill-btn" onclick="setTutorMode('Practice Quizzes', this)">Practice Quizzes</button>
+            <button class="pill-btn" onclick="setTutorMode('Quick Revision', this)">Quick Revision</button>
+          </div>
+          <div class="card">
+            <div id="chat-history" class="chat-history"></div>
+            <div class="input-row">
+              <input type="text" id="tutor-input" placeholder="Ask anything about your syllabus..." class="input-field" />
+              <button class="btn-primary" onclick="sendTutorMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcards Tab -->
+        <div id="tab-cards" class="study-tab-panel">
+          <div class="section-row">
+            <h2>🗂️ Flashcards</h2>
+            <button class="btn-primary btn-sm" onclick="generateFlashcards()">Make cards</button>
+          </div>
+          <div id="flashcards-container" class="card center-card">
+            <p class="muted">Click "Make cards" to generate interactive Claude flashcards for your active subject.</p>
+          </div>
+        </div>
+
+        <!-- Mind Map Tab -->
+        <div id="tab-mindmap" class="study-tab-panel">
+          <div class="section-row">
+            <h2>🗺️ Mind Map</h2>
+            <button class="btn-primary btn-sm" onclick="generateMindMap()">Generate map</button>
+          </div>
+          <div id="mindmap-container" class="card">
+            <p class="muted">Generate a visual concept breakdown for your current subject.</p>
+          </div>
+        </div>
+
+        <!-- Quiz Tab -->
+        <div id="tab-quiz" class="study-tab-panel">
+          <div class="section-row">
+            <h2>⚡ Daily AI Syllabus Quiz</h2>
+            <button class="btn-primary btn-sm" onclick="startQuiz()">Start 5-question quiz</button>
+          </div>
+          <div id="quiz-container" class="card">
+            <p class="muted">Adaptive AI quiz aligned with your grade and syllabus.</p>
+          </div>
+        </div>
+
+        <!-- Friends Tab -->
+        <div id="tab-friends" class="study-tab-panel">
+          <h2>🤝 Friends</h2>
+          <div class="card">
+            <h4>Invite a friend</h4>
+            <p class="muted" id="invite-msg">Hey! This is Sam on Learna Pal — AI study buddy. Join me so we can study together!</p>
+            <div class="pill-grid" style="margin-top:10px;">
+              <button class="btn-primary btn-sm" onclick="copyInvite()">Copy Invite Link</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Leaderboard</h4>
+            <p id="leaderboard-self">1. Sam (you) — 0 XP</p>
+          </div>
+        </div>
+
+        <!-- Study Room Tab -->
+        <div id="tab-room" class="study-tab-panel">
+          <h2>🏫 Class Study Room</h2>
+          <p class="muted">Create or join a private room locked to your Grade + Syllabus + Subject.</p>
+          <div class="card">
+            <button class="btn-primary" onclick="createRoomCode()">Create room (6-digit code)</button>
+            <p id="room-code-display" style="margin-top:12px; font-weight:600;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR VIEW -->
+      <section id="view-calendar" class="view-section">
+        <h2>📅 Calendar & Study Plan</h2>
+        <div class="card">
+          <h4>AI Study Plan Generator</h4>
+          <div class="input-row">
+            <input type="text" id="plan-goal-input" placeholder="Exam date(s) / target topics, e.g. 15 Oct — Algebra, Geometry" class="input-field" />
+            <button class="btn-primary" onclick="buildStudyPlan()">Build day-by-day plan</button>
+          </div>
+          <div id="study-plan-output" class="ai-output"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h4>Smart To-Do List</h4>
+            <div class="input-row">
+              <input type="text" id="todo-input" placeholder="Add a task..." class="input-field" />
+              <button class="btn-primary btn-sm" onclick="addTodo()">Add</button>
+            </div>
+            <ul id="todo-list" class="todo-list"></ul>
+          </div>
+
+          <div class="card center-card">
+            <h4>Focus Timer</h4>
+            <div id="timer-display" class="timer-big">25:00</div>
+            <div class="pill-grid" style="justify-content:center;">
+              <button class="btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">▶ Start</button>
+              <button class="btn-secondary" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STREAK VIEW -->
+      <section id="view-streak" class="view-section">
+        <div class="card center-card">
+          <div style="font-size:48px;">🔥</div>
+          <h2>1 day</h2>
+          <p class="muted">1 more day to reach 2!</p>
+        </div>
+        <div class="stats-row">
+          <div class="card stat-card"><h3 id="streak-xp">0</h3><p class="muted">Total XP</p></div>
+          <div class="card stat-card"><h3 id="streak-learned">0</h3><p class="muted">Learned</p></div>
+          <div class="card stat-card"><h3 id="streak-acc">0%</h3><p class="muted">Quiz accuracy</p></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view-section">
+        <div class="sub-tabs">
+          <button class="sub-tab active" onclick="switchSettingsTab('appearance', this)">Settings</button>
+          <button class="sub-tab" onclick="switchSettingsTab('parent', this)">Parent</button>
+        </div>
+
+        <div id="settings-appearance">
+          <h2>Appearance & Settings</h2>
+          <div class="card">
+            <h4>Font Style</h4>
+            <div class="pill-grid" id="font-options">
+              <button class="pill-btn active" onclick="setFont('font-basic', this)">Basic</button>
+              <button class="pill-btn" onclick="setFont('font-comic', this)">Comic / Playful</button>
+              <button class="pill-btn" onclick="setFont('font-dyslexic', this)">Dyslexia-Friendly</button>
+            </div>
+
+            <h4 style="margin-top:16px;">Theme Color</h4>
+            <div class="color-swatches">
+              <button class="swatch active" style="background:#1a73e8;" onclick="setThemeColor('theme-blue', this)"></button>
+              <button class="swatch" style="background:#1e8e3e;" onclick="setThemeColor('theme-green', this)"></button>
+              <button class="swatch" style="background:#7627bb;" onclick="setThemeColor('theme-purple', this)"></button>
+              <button class="swatch" style="background:#d93025;" onclick="setThemeColor('theme-red', this)"></button>
+              <button class="swatch" style="background:#e37400;" onclick="setThemeColor('theme-orange', this)"></button>
+            </div>
+
+            <h4 style="margin-top:16px;">Background</h4>
+            <div class="pill-grid">
+              <button class="pill-btn active" onclick="setBgMode('bg-white-mode', this)">White</button>
+              <button class="pill-btn" onclick="setBgMode('bg-warm-mode', this)">Warm Paper</button>
+              <button class="pill-btn" onclick="setBgMode('bg-dark-mode', this)">Dark</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Claude API Configuration (Optional for Live AI)</h4>
+            <p class="muted">Enter an Anthropic API key to connect directly to Claude, or leave blank to use built-in offline study mode.</p>
+            <input type="password" id="claude-api-key" placeholder="sk-ant-..." class="input-field" onchange="saveApiKey(this.value)" />
+          </div>
+        </div>
+
+        <div id="settings-parent" style="display:none;">
+          <h2>Parent & Guardian Controls</h2>
+          <div class="card">
+            <p><strong>Student:</strong> <span id="parent-student-name">Sam</span> (Age <span id="parent-student-age">12</span>)</p>
+            <p><strong>Guardian Email:</strong> <span id="parent-guardian-email">parent@example.com</span></p>
+            <button class="btn-secondary btn-sm" style="margin-top:10px;" onclick="resetApp()">Reset Profile & Restart</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Study Assistant Widget (Voice + Text Powered by Claude) -->
+    <div class="assistant-fab-wrap">
+      <div id="assistant-popover" class="assistant-popover" style="display:none;">
+        <div class="assistant-header">
+          <div>
+            <strong>Study assistant</strong>
+            <div class="muted" style="font-size:11px;">Powered by Claude</div>
+          </div>
+          <button class="close-btn" onclick="toggleAssistant()">✕</button>
+        </div>
+        <div id="assistant-status" class="assistant-status">Ask me anything or tap the mic to speak.</div>
+        <div id="assistant-transcript" class="assistant-transcript"></div>
+        <div class="input-row">
+          <button id="mic-btn" class="mic-btn" title="Speak" onclick="toggleVoiceRecognition()">🎤</button>
+          <input type="text" id="assistant-input" placeholder="Where can I find...?" class="input-field" />
+          <button class="btn-primary btn-sm" onclick="sendAssistantQuery()">Send</button>
+        </div>
+      </div>
+      <button class="assistant-fab" onclick="toggleAssistant()" title="Study Assistant">💬</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
